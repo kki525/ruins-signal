@@ -15,6 +15,8 @@ window.addEventListener('error', function(e){
 </script>
 <meta charset="utf-8">
 <title>废墟信号 · AI小手机 · 融合版</title>
+<style>html,body{background:#1a1218}</style>
+<link rel="preload" as="image" href="assets/img/38e7c35e4549.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1218,7 +1220,7 @@ function renderMoments(box){
   MOMENTS.forEach((m, i)=>{
     const av = m.ava ? `<img src="${AVA[m.ava]||AVA['哥']}">`
       : `<div style="width:38px;height:38px;border-radius:8px;background:#efe6ec;display:grid;place-items:center;font-size:11px;color:#b198a6">告</div>`;
-    const pic = m.img ? `<div class="pic"><img src="${m.img==='dog' ? (PHOTOS.find(p=>p.g==='灰灰')||{}).src : MIMG[m.img]}"></div>` : '';
+    const pic = m.img ? `<div class="pic"><img loading="lazy" decoding="async" src="${m.img==='dog' ? (PHOTOS.find(p=>p.g==='灰灰')||{}).src : MIMG[m.img]}"></div>` : '';
     const liked = m.likes.includes('林拾');
     const lk = `<div class="lk" data-like="${i}" style="cursor:pointer">${liked?'♥':'♡'} ${m.likes.length?m.likes.map(n=>'<b>'+n+'</b>').join('、'):'还没有人赞'}</div>`;
     const cm = (m.cm||[]).map(([n,t])=>`<div class="cm"><i>${n}：</i>${t}</div>`).join('');
@@ -1332,7 +1334,7 @@ function openApp(a){
       const grid=document.createElement('div'); grid.className='photogrid';
       list.forEach(ph=>{
         const d=document.createElement('div'); d.className='ph';
-        d.innerHTML=`<img src="${ph.src}"><div class="d">${ph.d.split(' · ')[0]}</div>`;
+        d.innerHTML=`<img src="${ph.src}" loading="lazy" decoding="async"><div class="d">${ph.d.split(' · ')[0]}</div>`;
         d.onclick=()=>openPhoto(ph);
         grid.appendChild(d);
       });
@@ -1821,5 +1823,6 @@ renderHome(); renderBattery(); go('home'); showLock();
 
 try { boot(); } catch(e){ console.warn('boot 失败', e); }
 </script>
+<noscript><div style="padding:24px;color:#fff;font:14px/1.8 -apple-system">这个页面需要开启 JavaScript。</div></noscript>
 </body>
 </html>
